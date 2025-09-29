@@ -1,0 +1,133 @@
+//=================================
+// 1. VARIABLES
+//=================================
+$primary-font: 'Poppins', sans-serif;
+$background-color: #1a2a33;
+$cell-background: #1f3641;
+$text-color: #dbe8ed;
+$shadow-color: #10212a;
+$x-color: #31c3bd; // Teal
+$o-color: #f2b137; // Yellow
+$button-hover-color: #6cf0eb;
+
+//=================================
+// 2. MIXINS
+//=================================
+@mixin flex-center($direction: column) {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: $direction;
+}
+
+//=================================
+// 3. MAIN STYLES
+//=================================
+
+// The main game wrapper
+.game-container {
+    @include flex-center(column);
+    min-height: 100vh;
+    background-color: $background-color;
+    font-family: $primary-font;
+    color: $text-color;
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+
+// The 3x3 game board grid
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    grid-template-rows: repeat(3, 100px);
+    gap: 15px;
+    margin: 20px 0;
+}
+
+// Individual cells in the board
+.cell {
+    @include flex-center;
+    width: 100px;
+    height: 100px;
+    background-color: $cell-background;
+    border-radius: 10px;
+    box-shadow: 0 8px 0 $shadow-color;
+    font-size: 4rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out;
+
+    &:hover {
+        background-color: lighten($cell-background, 5%);
+    }
+
+    // Assign specific colors for X and O
+    &:contains('X') {
+        color: $x-color;
+    }
+    &:contains('O') {
+        color: $o-color;
+    }
+}
+
+// Status indicators (Turn, Winner, Draw)
+.turn-indicator,
+.winner,
+.draw {
+    font-size: 1.5rem;
+    font-weight: 500;
+    padding: 10px 20px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.turn-indicator {
+    background-color: $cell-background;
+    box-shadow: 0 4px 0 $shadow-color;
+    .player-indicator {
+      font-weight: 700;
+    }
+}
+
+.winner {
+    color: white;
+    background-color: $x-color;
+}
+
+.draw {
+    color: white;
+    background-color: $o-color;
+}
+
+// Reset button styling
+.reset-button {
+    padding: 15px 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: $primary-font;
+    color: $background-color;
+    background-color: $x-color;
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 4px 0 darken($x-color, 15%);
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.2s ease;
+    margin-top: 20px;
+
+    &:hover {
+        background-color: $button-hover-color;
+    }
+
+    &:active {
+        transform: translateY(2px);
+        box-shadow: 0 2px 0 darken($x-color, 15%);
+    }
+}
